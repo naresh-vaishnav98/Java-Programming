@@ -62,6 +62,45 @@ public class Heap {
         public boolean isEmpty(){
             return arr.size() == 0;
         }
+
+        public void heapify(ArrayList<Integer> list, int n, int i){
+            int maxIdx = i;
+
+            int left = 2 * i + 1;
+            int right = 2 * i + 2;
+
+            if (left < n && list.get(left) > list.get(maxIdx)) {
+                maxIdx = left;
+            }
+
+            if (right < n && list.get(right) > list.get(maxIdx)) {
+                maxIdx = right;
+            }
+
+            if (maxIdx != i) {
+                int temp = list.get(i);
+                list.set(i, list.get(maxIdx));
+                list.set(maxIdx, temp);
+
+                heapify(list, n, maxIdx);
+            }
+        }
+
+        public void heapSort(ArrayList<Integer> list){
+            int n = list.size();
+
+            for(int i = n / 2 - 1; i >= 0; i--){
+                heapify(list,n,i);
+            }
+
+            for(int i = n - 1; i >= 0; i--){
+                int temp = list.get(0);
+                list.set(0, list.get(i));
+                list.set(i, temp);
+
+                heapify(list, i, 0);
+            }
+        }
     }
 
     
@@ -77,5 +116,17 @@ public class Heap {
             System.out.println(h.peek());
             h.remove();
         }
+
+        ArrayList<Integer> list = new ArrayList<>();
+        
+        list.add(4);
+        list.add(10);
+        list.add(3);
+        list.add(5);
+        list.add(1);
+
+        System.out.println(list);
+        h.heapSort(list);
+        System.out.println(list);
     }
 }
