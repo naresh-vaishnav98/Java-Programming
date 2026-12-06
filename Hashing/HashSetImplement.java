@@ -11,17 +11,37 @@ public class HashSetImplement {
         hs.add("Barmer");
 
         System.out.println(hs);
-        hs.remove("Jaipur");
-        System.out.println(hs);
-        System.out.println(hs.contains("Jodhpur"));
+        // hs.remove("Jaipur");
+        // System.out.println(hs);
+        // System.out.println(hs.contains("Jodhpur"));
 
-        Iterator it = hs.iterator();
-        while (it.hasNext()) {
-            System.out.println(it.next());
-        }
+        // Iterator it = hs.iterator();
+        // while (it.hasNext()) {
+        //     System.out.println(it.next());
+        // }
 
-        for(String city : hs){
-            System.err.println(city);
-        }
+        // for(String city : hs){
+        //     System.err.println(city);
+        // }
+
+        LinkedHashSet<String> lhs = new LinkedHashSet<>();
+        lhs.add("Delhi");
+        lhs.add("Mumbai");
+        lhs.add("Noida");
+        lhs.add("Banglore");
+        lhs.add("Ahmedabad");
+
+        System.out.println(lhs);
+        // lhs.remove("Delhi");
+        // System.out.println(lhs);
+
+        TreeSet<String> ts = new TreeSet<>();
+        ts.add("Delhi");
+        ts.add("Mumbai");
+        ts.add("Noida");
+        ts.add("Banglore");
+        ts.add("Ahmedabad");
+
+        System.out.println(ts);
     }
 }
