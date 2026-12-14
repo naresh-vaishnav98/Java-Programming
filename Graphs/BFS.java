@@ -76,6 +76,21 @@ public class BFS {
         }
     }
 
+    public static boolean hasPath(int src, int dest, ArrayList<Edge> graph[], boolean visited[]){
+        if (src == dest) {
+            return true;
+        }  
+        visited[src] = true;
+
+        for(int i = 0; i < graph[src].size(); i++){
+            Edge e = graph[src].get(i);
+            if (!visited[e.dest] && hasPath(e.dest, dest, graph, visited)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void main(String args[]){
 
         int vertex = 7;
@@ -91,5 +106,8 @@ public class BFS {
         System.out.print("Depth First search : ");
         boolean visited[] = new boolean[vertex];
         depthFirst(graph, 0, visited);
+
+        System.out.println();
+        System.out.println(hasPath(0, 5, graph, new boolean[vertex]));
     }
 }
