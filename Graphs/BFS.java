@@ -55,10 +55,23 @@ public class BFS {
             int curr = q.remove();
             if (!visited[curr]) {
                 visited[curr] = true;
-                System.out.println(curr);
+                System.out.print(curr + " ");
                 for(int i = 0; i < graph[curr].size(); i++){
                     q.add(graph[curr].get(i).dest);
                 }
+            }
+        }
+    }
+
+    public static void depthFirst(ArrayList<Edge> graph[], int curr, boolean visited[]){
+        visited[curr] = true;
+
+        System.out.print(curr + " ");
+
+        for(int i = 0; i < graph[curr].size(); i++){
+            Edge e = graph[curr].get(i);
+            if (!visited[e.dest]) {
+                depthFirst(graph, e.dest, visited);
             }
         }
     }
@@ -70,6 +83,13 @@ public class BFS {
 
         createGraph(graph);
 
+        System.out.print("Breadth First search : ");
         breadthFirst(graph);
+
+        System.out.println();
+
+        System.out.print("Depth First search : ");
+        boolean visited[] = new boolean[vertex];
+        depthFirst(graph, 0, visited);
     }
 }
