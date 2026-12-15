@@ -123,7 +123,7 @@ public class BFS {
         System.out.println();
 
         System.out.print("Depth First search : ");
-        boolean visited[] = new boolean[vertex];
+        // boolean visited[] = new boolean[vertex];
         depthFirst(graph);
 
         System.out.println();
