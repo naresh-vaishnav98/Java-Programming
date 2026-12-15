@@ -45,9 +45,18 @@ public class BFS {
         graph[6].add(new Edge(6, 5, 1));
     }
 
-    public static void breadthFirst(ArrayList<Edge> [] graph){
+    public static void breadthFirst(ArrayList<Edge> graph[]){
+        boolean visited[] = new boolean[graph.length];
+
+        for(int i = 0; i < graph.length; i++){
+            if (!visited[i]) {
+                breadthFirstUtil(graph,visited);
+            }
+        }
+    }
+
+    public static void breadthFirstUtil(ArrayList<Edge> [] graph, boolean visited[]){
         Queue<Integer> q = new LinkedList<>();
-        boolean visited[] = new boolean[graph.length] ;
 
         q.add(0);
 
@@ -63,7 +72,17 @@ public class BFS {
         }
     }
 
-    public static void depthFirst(ArrayList<Edge> graph[], int curr, boolean visited[]){
+    public static void depthFirst(ArrayList<Edge> graph[]){
+        boolean visited [] = new boolean[graph.length];
+
+        for(int i = 0; i < graph.length; i++){
+            if (!visited[i]) {
+                depthFirstUtil(graph, i, visited);
+            }
+        }
+    }
+
+    public static void depthFirstUtil(ArrayList<Edge> graph[], int curr, boolean visited[]){
         visited[curr] = true;
 
         System.out.print(curr + " ");
@@ -71,7 +90,7 @@ public class BFS {
         for(int i = 0; i < graph[curr].size(); i++){
             Edge e = graph[curr].get(i);
             if (!visited[e.dest]) {
-                depthFirst(graph, e.dest, visited);
+                depthFirstUtil(graph, e.dest, visited);
             }
         }
     }
@@ -105,7 +124,7 @@ public class BFS {
 
         System.out.print("Depth First search : ");
         boolean visited[] = new boolean[vertex];
-        depthFirst(graph, 0, visited);
+        depthFirst(graph);
 
         System.out.println();
         System.out.println(hasPath(0, 5, graph, new boolean[vertex]));
