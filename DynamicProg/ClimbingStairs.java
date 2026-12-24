@@ -34,6 +34,9 @@ public class ClimbingStairs {
     }
 
     public static int climbStrTabulation(int n) {
+        if (n == 0 || n == 1) {
+            return 1;
+        }
 
         int dp[] = new int[n + 1];
 
@@ -50,7 +53,7 @@ public class ClimbingStairs {
         return dp[n];
     }
     public static void main(String args[]){
-        int n = 3;
+        int n = 4;
         int dp[] = new int[n+1];
         System.out.println(climbStrReccusion(n));
         System.out.println(climbStrMemoization(n, dp));
