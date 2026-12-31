@@ -32,6 +32,24 @@ public class CreateST {
 
         return leftSum + rightSum;
     }
+
+    public static void updateSum(int i, int si, int sj, int idx, int newVal, int arr[], int tree[]){
+        if (si == sj) {
+            arr[idx] = newVal;
+            tree[i] = newVal;
+            return;
+        }
+
+        int mid = (si + sj) / 2;
+
+        if (idx <= mid) {
+            updateSum(2*i+1, si, mid, idx, newVal, arr, tree);
+        }else{
+            updateSum(2*i+2, mid+1, sj, idx, newVal, arr, tree);
+        }
+
+        tree[i] = tree[2*i+1] + tree[2*i+2];
+    }
     public static void main(String args[]){
 
         int arr[] = {2, 4, 6, 8, 10, 12, 14, 16};
@@ -49,5 +67,10 @@ public class CreateST {
 
         int ans = getSum(0, 0, n-1, 2, 5, tree);
         System.out.println(ans);
+
+
+        updateSum(0, 0, n-1, 2, 20, arr, tree);
+        int ans1 = getSum(0, 0, n-1, 2, 5, tree);
+        System.out.println(ans1);
     }
 }
