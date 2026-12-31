@@ -50,9 +50,24 @@ public class CreateST {
 
         tree[i] = tree[2*i+1] + tree[2*i+2];
     }
+
+    public static void buildMaxST(int i, int si, int sj, int arr[], int tree[]){
+        if (si == sj) {
+            tree[i] = arr[si];
+            return ;
+        }
+
+        int mid = (si + sj) / 2;
+
+        buildMaxST(2*i+1, si, mid, arr, tree);
+
+        buildMaxST(2*i+2, mid+1, sj, arr, tree);
+
+        tree[i] = Math.max(tree[2*i+1], tree[2*i+2]);
+    }
     public static void main(String args[]){
 
-        int arr[] = {2, 4, 6, 8, 10, 12, 14, 16};
+        int arr[] = {2, 5, 1, 8, 3, 9, 4, 7};
 
         int n = arr.length;
         int tree[] = new int[4*n];
@@ -72,5 +87,14 @@ public class CreateST {
         updateSum(0, 0, n-1, 2, 20, arr, tree);
         int ans1 = getSum(0, 0, n-1, 2, 5, tree);
         System.out.println(ans1);
+
+
+        buildMaxST(0, 0, n-1, arr, tree);
+
+        System.out.println("Max Segment Tree:");
+
+        for(int i = 0; i < 2*n-1; i++){
+            System.out.print(tree[i] + " ");
+        }
     }
 }
